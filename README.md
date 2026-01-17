@@ -11,10 +11,6 @@ Port Guitarix Faust DSP effects to cross-platform VST3 plugins using:
 - **NIH-plug**: Rust plugin framework
 - **faust-build**: Compile `.dsp` files to Rust
 
-## Current Target
-
-`tremolo.dsp` - vactrol tremolo model (48 lines)
-
 ## Build
 
 ```bash
@@ -27,17 +23,23 @@ Output: `target/bundled/*.vst3`
 ## Structure
 
 ```
-PROMPT.md          # Instructions for Ralph loop
+AGENTS.md          # Agent guide (commands, conventions)
+CLAUDE.md          # Points to AGENTS.md
+docs/
+  approach.md      # Faust → Rust porting strategy
+  references.md    # Clone commands for refs/
+  YYYY-MM-DD-*.md  # Task documents
 src/lib.rs         # NIH-plug wrapper
 dsp/               # Faust DSP files
+refs/              # Reference repos (gitignored)
 xtask/             # Bundle tooling
 ```
 
 ## References
 
-Local clones in `llm-tasks/2026-01-17-agent-driven-dev/refs/`:
+Clone into `refs/` (see `docs/references.md`):
 
-- `nih-plug` - framework + examples (gain example is minimal template)
-- `guitarix` - Faust DSP source at `trunk/src/LV2/faust/`
-- `lamb-rs` - production NIH-plug + Faust + VIZIA example
+- `nih-plug` - framework + examples
+- `guitarix` - Faust DSP source
+- `lamb-rs` - NIH-plug + Faust example
 - `rust-faust` - faust-build crate
