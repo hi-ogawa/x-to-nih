@@ -15,13 +15,12 @@ Port `tremolo.dsp` to a working NIH-plug plugin.
 
 ### Phase 1: Minimal Plugin (no Faust yet)
 
-1. Create a minimal NIH-plug gain plugin that compiles
-2. Pattern: `refs/nih-plug/plugins/examples/gain/`
-3. Verify build works
+1. Skeleton exists in `src/lib.rs` - verify `cargo build --release` works
+2. Pattern reference: `refs/nih-plug/plugins/examples/gain/`
 
 ### Phase 2: Add Faust Integration
 
-1. Copy `tremolo.dsp` from `refs/guitarix/trunk/src/LV2/faust/`
+1. `tremolo.dsp` already copied to `dsp/`
 2. Set up `build.rs` with faust-build (pattern: `refs/lamb-rs/build.rs`)
 3. Wire generated DSP into plugin's `process()` method
 4. Map Faust parameters to NIH-plug params
@@ -31,12 +30,14 @@ Port `tremolo.dsp` to a working NIH-plug plugin.
 Read these for patterns - avoid web fetches:
 
 ```
-../llm-tasks/2026-01-17-agent-driven-dev/refs/nih-plug/plugins/examples/gain/
-../llm-tasks/2026-01-17-agent-driven-dev/refs/lamb-rs/build.rs
-../llm-tasks/2026-01-17-agent-driven-dev/refs/lamb-rs/src/lib.rs
-../llm-tasks/2026-01-17-agent-driven-dev/refs/guitarix/trunk/src/LV2/faust/tremolo.dsp
-../llm-tasks/2026-01-17-agent-driven-dev/refs/rust-faust/faust-build/
+refs/nih-plug/plugins/examples/gain/     # Minimal plugin template
+refs/lamb-rs/build.rs                    # Faust build.rs pattern
+refs/lamb-rs/src/lib.rs                  # NIH-plug + Faust wiring
+refs/guitarix/trunk/src/LV2/faust/       # 100+ Faust DSP files
+refs/rust-faust/faust-build/             # faust-build crate
 ```
+
+See `docs/references.md` for clone commands if refs/ is empty.
 
 ## Constraints
 
